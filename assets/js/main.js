@@ -1,7 +1,13 @@
+document.documentElement.classList.add("js");
+
 const $ = (sel, ctx = document) => ctx.querySelector(sel);
 const $$ = (sel, ctx = document) => [...ctx.querySelectorAll(sel)];
 
-function initReveal() {
+function observeReveals(els) {
+  if (!("IntersectionObserver" in window)) {
+    els.forEach((el) => el.classList.add("visible"));
+    return;
+  }
   const observer = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
@@ -13,7 +19,11 @@ function initReveal() {
     },
     { threshold: 0.15 }
   );
-  $$(".reveal").forEach((el) => observer.observe(el));
+  els.forEach((el) => observer.observe(el));
+}
+
+function initReveal() {
+  observeReveals($$(".reveal"));
 }
 
 function initNav() {
@@ -45,20 +55,11 @@ function renderFeatured() {
   const wrap = $("#featured-products");
   if (!wrap || typeof PRODUCTS === "undefined") return;
   wrap.innerHTML = PRODUCTS.filter((p) => p.featured).map(productCardHTML).join("");
-  $$(".reveal", wrap).forEach((el, i) => {
+  const cards = $$(".reveal", wrap);
+  cards.forEach((el, i) => {
     el.style.transitionDelay = `${i * 0.12}s`;
-    new IntersectionObserver(
-      (entries, obs) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("visible");
-            obs.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.15 }
-    ).observe(el);
   });
+  observeReveals(cards);
 }
 
 function initNewsletter() {

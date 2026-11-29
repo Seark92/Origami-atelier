@@ -274,13 +274,13 @@ section {
 }
 
 /* ---------- Animations de scroll ---------- */
-.reveal {
+.js .reveal {
   opacity: 0;
   transform: translateY(36px);
   transition: opacity 0.8s ease, transform 0.8s ease;
 }
 
-.reveal.visible {
+.js .reveal.visible {
   opacity: 1;
   transform: none;
 }
