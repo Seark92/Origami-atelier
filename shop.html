@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Boutique — L'Atelier Origami</title>
+  <meta name="description" content="Tous les bijoux et décorations en origami de l'atelier : boucles d'oreilles, colliers, guirlandes et plus.">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="icon" type="image/svg+xml" href="assets/img/crane.svg">
+</head>
+<body>
+
+  <nav id="nav">
+    <div class="container">
+      <a class="brand" href="index.html">L'Atelier Origami</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Accueil</a></li>
+        <li><button class="cart-btn" id="cart-open">Panier <span id="cart-count" class="hidden">0</span></button></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="shop-hero">
+    <div class="container">
+      <p class="kicker">La boutique</p>
+      <h1>Tous nos articles</h1>
+      <p>Bijoux et petites décorations en origami, pliés à la main. Chaque commande est préparée et emballée dans l'atelier.</p>
+    </div>
+  </header>
+
+  <main class="section" style="padding-top: 2rem;">
+    <div class="container">
+      <div class="filters">
+        <button class="filter-chip active" data-filter="all">Tous</button>
+        <button class="filter-chip" data-filter="bijoux">Bijoux</button>
+        <button class="filter-chip" data-filter="deco">Décorations</button>
+      </div>
+      <div class="product-grid" id="product-grid"></div>
+    </div>
+  </main>
+
+  <div id="cart-overlay"></div>
+  <aside id="cart-drawer" aria-label="Panier">
+    <div class="cart-head">
+      <h2>Votre panier</h2>
+      <button id="cart-close" aria-label="Fermer le panier">×</button>
+    </div>
+    <div id="cart-items"></div>
+    <div class="cart-foot">
+      <div class="cart-total-row">
+        <span>Total</span>
+        <strong id="cart-total">0,00 €</strong>
+      </div>
+      <button class="btn btn-primary" id="checkout">Passer commande</button>
+      <p class="cart-note">Paiement sécurisé — démo locale, à connecter à un vrai paiement.</p>
+    </div>
+  </aside>
+
+  <div id="confirmation">
+    <div class="confirmation-card">
+      <h2>Merci pour votre commande !</h2>
+      <p>Référence : <span class="ref" id="order-ref"></span></p>
+      <p>Montant : <span class="ref" id="order-total"></span></p>
+      <p>Votre commande sera préparée à la main et expédiée sous 48 h.</p>
+      <button class="btn btn-primary" id="confirmation-close">Continuer mes achats</button>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container">
+      <span>© <span id="year2"></span> L'Atelier Origami — Fait main avec soin.</span>
+      <span>
+        <a href="index.html">Accueil</a>
+        <a href="mailto:bonjour@atelier-origami.fr">Contact</a>
+      </span>
+    </div>
+  </footer>
+
+  <script src="assets/js/products.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/shop.js"></script>
+  <script>
+    document.getElementById("year2").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
