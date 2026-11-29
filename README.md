@@ -1,4 +1,4 @@
-# L'Atelier Origami
+# Zest Crea
 
 Site vitrine B2C pour des créations artisanales en origami : bijoux et petites décorations faits main.
 

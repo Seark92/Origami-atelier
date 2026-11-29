@@ -1,4 +1,4 @@
-const BRAND = "L'Atelier Origami";
+const BRAND = "Zest Crea";
 
 const PRODUCTS = [
   {

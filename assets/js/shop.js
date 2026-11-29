@@ -1,4 +1,4 @@
-const CART_KEY = "origami-atelier-cart";
+const CART_KEY = "zest-crea-cart";
 
 function loadCart() {
   try {
